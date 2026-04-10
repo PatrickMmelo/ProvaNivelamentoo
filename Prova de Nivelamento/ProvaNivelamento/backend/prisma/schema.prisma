@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+datasource db {
+  provider = "postgresql"
+}
+
+model Curso {
+  id               Int      @id @default(autoincrement())
+  name             String?
+  DataInicio       DateTime @default(now())
+  cargaHoraria     String   @unique 
+}
+
+model Disciplina {
+  id        Int      @id @default(autoincrement())
+  name             String?
+}
